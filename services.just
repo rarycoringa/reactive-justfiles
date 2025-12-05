@@ -1,17 +1,20 @@
-order-up:
-	just {{base_dir}}/services/order/up
+order-up broker="rabbitmq" strategy="orchestration":
+	just {{base_dir}}/services/order/up {{broker}} {{strategy}}
 
-product-up:
-	just {{base_dir}}/services/product/up
+product-up broker="rabbitmq" strategy="orchestration":
+	just {{base_dir}}/services/product/up {{broker}} {{strategy}}
 
-payment-up:
-	just {{base_dir}}/services/payment/up
+payment-up broker="rabbitmq" strategy="orchestration":
+	just {{base_dir}}/services/payment/up {{broker}} {{strategy}}
 
-shipping-up:
-	just {{base_dir}}/services/shipping/up
+shipping-up broker="rabbitmq" strategy="orchestration":
+	just {{base_dir}}/services/shipping/up {{broker}} {{strategy}}
 
-
-services-up: order-up product-up payment-up shipping-up
+services-up broker="rabbitmq" strategy="orchestration":
+	just order-up {{broker}} {{strategy}}
+	just product-up {{broker}} {{strategy}}
+	just payment-up {{broker}} {{strategy}}
+	just shipping-up {{broker}} {{strategy}}
 
 
 order-down:
