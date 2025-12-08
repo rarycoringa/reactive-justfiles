@@ -11,10 +11,10 @@ shipping-up broker="rabbitmq" strategy="orchestration":
 	just {{base_dir}}/services/shipping/up {{broker}} {{strategy}}
 
 services-up broker="rabbitmq" strategy="orchestration":
-	just order-up {{broker}} {{strategy}}
-	just product-up {{broker}} {{strategy}}
-	just payment-up {{broker}} {{strategy}}
-	just shipping-up {{broker}} {{strategy}}
+	just {{base_dir}}/services/order/up {{broker}} {{strategy}}
+	just {{base_dir}}/services/product/up {{broker}} {{strategy}}
+	just {{base_dir}}/services/payment/up {{broker}} {{strategy}}
+	just {{base_dir}}/services/shipping/up {{broker}} {{strategy}}
 
 
 order-down:
